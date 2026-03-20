@@ -1,0 +1,74 @@
+server:
+  port: 8081
+spring:
+  application:
+    name: xhtd
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/xhtd
+    username: root
+    password: mysql
+
+  data:
+    redis:
+      host: 127.0.0.1
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 10
+          min-idle: 1
+          time-between-eviction-runs: 10s
+
+  jackson:
+    default-property-inclusion: non_null # JSON处理时忽略非空字段
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: cache-consumer-group
+      auto-offset-reset: latest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: all
+      retries: 3
+      properties:
+        enable.idempotence: true
+    listener:
+      missing-topics-fatal: false
+
+mybatis-plus:
+  type-aliases-package: com.xhtd.entity # 别名扫描包
+
+logging:
+  level:
+    com.hmdp: debug
+
+langchain4j:
+  open-ai:
+    chat-model:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      api-key: ${OPENAI_API_KEY}
+      model-name: qwen-plus
+
+    streaming-chat-model:
+      api-key: ${OPENAI_API_KEY}
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      model-name: qwen-plus
+      log-requests: true
+      log-responses: true
+
+    embedding-model:
+      api-key: ${OPENAI_API_KEY}
+      base-url: https://dashscope.aliyuncs.com/compatible-mode/v1
+      model-name: text-embedding-v3
+      max-segments-per-batch: 10
+
+  community:
+    redis:
+      host: localhost
+      port: 6379
+
